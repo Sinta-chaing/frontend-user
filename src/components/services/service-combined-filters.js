@@ -13,14 +13,16 @@ export function ServiceCombinedFilters({
   const [categories, setCategories] = useState([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
   const [error, setError] = useState(null);
+  const STRAPI_API_URL = "https://certain-dance-0de15656fa.strapiapp.com";
 
   useEffect(() => {
     async function fetchCategories() {
       try {
         setLoadingCategories(true);
-        const res = await fetch("http://localhost:1337/api/type-of-services", {
-          cache: "no-store",
-        });
+        const res = await fetch(
+          `${STRAPI_API_URL}/api/type-of-services?populate=icon`,
+          { cache: "no-store" }
+        );
 
         if (!res.ok) {
           throw new Error(`Failed to fetch categories: ${res.status}`);

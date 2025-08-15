@@ -21,6 +21,7 @@ export default function ServicesPage() {
   const searchQuery = searchParams.get("search")?.toLowerCase().trim() || "";
   const categoryParam = searchParams.get("category");
   const filterParam = searchParams.get("filter");
+  const STRAPI_API_URL = "https://certain-dance-0de15656fa.strapiapp.com";
 
   useEffect(() => {
   async function loadServices() {
@@ -28,8 +29,8 @@ export default function ServicesPage() {
       setLoading(true);
       setError(null);
 
-      const response = await fetch(
-        'http://localhost:1337/api/services?populate=*',
+      const res = await fetch(
+        `${STRAPI_API_URL}/api/type-of-services?populate=icon`,
         { cache: "no-store" }
       );
 

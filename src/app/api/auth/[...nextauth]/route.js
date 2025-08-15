@@ -10,14 +10,18 @@ const handler = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const res = await fetch("http://localhost:1337/api/auth/local", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            identifier: credentials.username,
-            password: credentials.password,
-          }),
-        });
+        const res = await fetch(
+          "https://certain-dance-0de15656fa.strapiapp.com",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              identifier: credentials.username,
+              password: credentials.password,
+            }),
+          }
+        );
+
 
         const data = await res.json();
 
