@@ -13,7 +13,7 @@ export function ServiceCombinedFilters({
   const [categories, setCategories] = useState([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
   const [error, setError] = useState(null);
-  const STRAPI_API_URL = "https://certain-dance-0de15656fa.strapiapp.com";
+  const STRAPI_API_URL = "https://strapi-brkr.onrender.com";
 
   useEffect(() => {
     async function fetchCategories() {
@@ -21,7 +21,12 @@ export function ServiceCombinedFilters({
         setLoadingCategories(true);
         const res = await fetch(
           `${STRAPI_API_URL}/api/type-of-services?populate=icon`,
-          { cache: "no-store" }
+          {
+            cache: "no-store",
+            headers: session?.jwt
+              ? { Authorization: `Bearer ${session.jwt}` }
+              : {}, // if public, this can be empty
+          }
         );
 
         if (!res.ok) {

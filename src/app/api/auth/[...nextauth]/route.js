@@ -11,7 +11,7 @@ const handler = NextAuth({
       },
       async authorize(credentials) {
         const res = await fetch(
-          "https://certain-dance-0de15656fa.strapiapp.com",
+          "https://strapi-brkr.onrender.com/api/auth/local",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
