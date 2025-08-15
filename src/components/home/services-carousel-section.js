@@ -44,12 +44,13 @@ export function ServicesCarouselSection({ sectionHeader = "Services" }) {
       setTimeout(checkScrollPosition, 300);
     }
   };
+  const STRAPI_API_URL = "https://certain-dance-0de15656fa.strapiapp.com";
 
   useEffect(() => {
     async function fetchServices() {
       try {
         const res = await fetch(
-          "http://localhost:1337/api/type-of-services?populate=icon",
+          `${STRAPI_API_URL}/api/type-of-services?populate=icon`,
           { cache: "no-store" }
         );
 
